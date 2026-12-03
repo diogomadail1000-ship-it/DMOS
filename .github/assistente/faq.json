@@ -71,7 +71,7 @@
         "ventoy",
         "gravar a iso"
       ],
-      "resposta": "Grave a ISO com o [Rufus](https://rufus.ie) e, quando ele perguntar, escolha o **modo DD**. Não use a opção «Large FAT32»: as BIOS de computadores antigos (por exemplo um Toshiba Tecra de 2011) não arrancam dessa pen. Também pode usar o [balenaEtcher](https://etcher.balena.io). ⚠️ A gravação apaga tudo o que estiver na pen.\n\nDepois reinicie o computador com a pen ligada e abra o menu de arranque (normalmente **F12**, **F11** ou **Esc**, conforme o computador) para escolher a pen.\n\n🎬 Tutorial, passo 2: https://youtu.be/glLq_Hi9V1A?t=33"
+      "resposta": "Grave a ISO com o [Rufus](https://rufus.ie) e, quando ele perguntar, escolha o **modo DD**. Não use a opção «Large FAT32»: as BIOS de computadores antigos (por exemplo um Toshiba Tecra de 2011) não arrancam dessa pen. Também pode usar o [balenaEtcher](https://etcher.balena.io). ⚠️ A gravação apaga tudo o que estiver na pen.\n\nDepois reinicie o computador com a pen ligada e abra o menu de arranque (normalmente **F12**, **F11** ou **Esc**, conforme o computador) para escolher a pen.\n\n🎬 Vídeo passo a passo: https://youtu.be/qKKG3rUPYmA"
     },
     {
       "id": "instalar",

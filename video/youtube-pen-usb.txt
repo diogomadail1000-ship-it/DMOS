@@ -55,3 +55,6 @@ Comece aqui
 
 MINIATURA
 dmos-pen-usb-miniatura.png (1280x720), gerada por video/render.js
+
+PUBLICADO
+https://youtu.be/qKKG3rUPYmA
