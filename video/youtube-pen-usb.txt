@@ -1,0 +1,57 @@
+TÍTULO
+Como criar uma pen USB de arranque com Linux no Windows (Rufus, passo a passo)
+
+TÍTULO EM INGLÊS (Studio › Legendas › Adicionar idioma › Inglês › Título e descrição)
+How to make a bootable Linux USB stick on Windows with Rufus (step by step)
+
+DESCRIÇÃO
+⬇️ Descarregar o DMOS (grátis): https://dmos.cc/download/
+
+Para experimentar Linux sem tocar no Windows basta uma pen USB. Este tutorial mostra como a preparar no Windows com o Rufus: o que é preciso, como confirmar a ISO, que modo escolher e o que fazer se a pen não arrancar. Usamos o DMOS, um Linux português baseado no Debian 13 e no KDE Plasma 6.
+
+🧰 Precisa de: uma pen de 8 GB ou mais (vai ser apagada), a ISO do DMOS e o Rufus (https://rufus.ie).
+✅ No Rufus, quando perguntar, escolha «Gravar em modo Imagem DD».
+⚠️ Não use «Large FAT32»: em computadores antigos a pen não arranca. Aconteceu-nos num Toshiba Tecra de 2011.
+⌨️ Menu de arranque: F12 (Dell, Lenovo, Acer, Toshiba), F9 ou Esc (HP), Esc ou F8 (Asus), F11 (MSI). Pode variar com o modelo.
+
+As janelas do Rufus no vídeo são ilustrações; o aspeto muda de versão para versão.
+
+🛠️ A seguir, instalar no disco: https://youtu.be/glLq_Hi9V1A
+🪟 Sem pen, dentro do Windows: Hyper-V https://youtu.be/NariiOTl-0o · VMware https://youtu.be/j-9vXxhwyh4
+🌊 Site: https://dmos.cc/
+💬 Dúvidas: https://github.com/diogomadail1000-ship-it/DMOS/discussions
+
+Capítulos
+0:00 O que precisa
+0:13 Passo 1: descarregar e confirmar a ISO
+0:25 Passo 2: escolher a pen e a ISO no Rufus
+0:36 Passo 3: modo DD (e o erro «Large FAT32»)
+0:56 Passo 4: abrir o menu de arranque
+1:07 Experimentar o DMOS a partir da pen
+1:23 Se a pen não arrancar
+
+English subtitles available (CC). Música original gerada para este vídeo.
+Windows é uma marca da Microsoft. O DMOS não está associado à Microsoft, ao Rufus, ao Debian nem ao KDE.
+
+DESCRIÇÃO EM INGLÊS
+How to prepare a bootable Linux USB stick on Windows with Rufus: what you need, how to check the ISO, which mode to choose (DD) and what to do if the stick will not boot. Uses DMOS (Debian 13 + KDE Plasma 6). No voice-over; English subtitles available.
+Download: https://dmos.cc/download/ · Website: https://dmos.cc/
+
+LEGENDAS EM INGLÊS
+Ficheiro dmos-pen-usb.en.srt (Studio › Legendas › Inglês › Carregar ficheiro › Com temporização).
+
+COMENTÁRIO FIXADO
+⬇️ Descarregar o DMOS: https://dmos.cc/download/
+A pen arrancou à primeira no seu computador? Diga a marca e o modelo 👇
+
+ETIQUETAS
+pen USB de arranque, pen bootável, Rufus, Rufus modo DD, criar pen Linux no Windows, instalar Linux, DMOS, Debian 13, KDE Plasma 6, Linux português, menu de arranque, Large FAT32
+
+CATEGORIA
+Ciência e tecnologia
+
+PLAYLIST
+Comece aqui
+
+MINIATURA
+dmos-pen-usb-miniatura.png (1280x720), gerada por video/render.js

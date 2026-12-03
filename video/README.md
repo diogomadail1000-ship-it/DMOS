@@ -24,6 +24,9 @@ Os vídeos do canal, em 1920x1080 a 30 fps (o Short em 1080x1920), feitos a part
 - **«O seu PC não corre o Windows 11?»** (cerca de 1 min 50 s): `windows10.html`, texto em `youtube-windows10.txt` e
   legendas em inglês em `dmos-windows10.en.srt`. Para quem tem o Windows 10 sem suporte: o problema, a alternativa,
   os programas, o que não funciona e como experimentar sem risco.
+- **Pen USB de arranque no Windows** (cerca de 1 min 42 s): `pen-usb.html`, texto em `youtube-pen-usb.txt` e
+  legendas em inglês em `dmos-pen-usb.en.srt`. O que é preciso, confirmar a ISO, gravar com o Rufus em modo DD,
+  o menu de arranque e o que fazer se a pen não arrancar. As janelas do Rufus são ilustrações.
 - **Comunidade**: `comunidade-tutorial.txt` e `comunidade-distrowatch.txt` têm as publicações e sondagens para o
   separador Comunidade do canal. `GUIAO-primeiros-10-minutos.md` é o guião do próximo vídeo longo.
 - **Comparativo de desempenho**: `desempenho.html`. Só usa números medidos com `medir.sh`. Veja `COMPARATIVO.md`.
