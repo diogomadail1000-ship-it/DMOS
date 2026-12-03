@@ -3,6 +3,7 @@
   "videos": [
     { "id": "njocnzT8bzA", "titulo": "O seu PC não corre o Windows 11?", "nota": "Porquê e como passar para Linux", "duracao": "1:50" },
     { "id": "glLq_Hi9V1A", "titulo": "Experimentar e instalar o DMOS", "nota": "Tutorial passo a passo", "duracao": "2:52" },
+    { "id": "qKKG3rUPYmA", "titulo": "Criar a pen USB de arranque", "nota": "No Windows, com o Rufus", "duracao": "1:42" },
     { "id": "NariiOTl-0o", "titulo": "DMOS no Hyper-V", "nota": "Dentro do Windows, sem instalar nada", "duracao": "2:10" },
     { "id": "j-9vXxhwyh4", "titulo": "DMOS no VMware Workstation", "nota": "Dentro do Windows", "duracao": "2:17" },
     { "id": "C-d2rYN2Q1I", "titulo": "Novidades da 1.2", "nota": "DMOS IA, cor e fundo, painel de aplicações", "duracao": "1:20" },
