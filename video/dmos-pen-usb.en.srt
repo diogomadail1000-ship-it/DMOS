@@ -1,0 +1,55 @@
+1
+00:00:00,300 --> 00:00:03,800
+Bootable USB stick with Linux, on Windows
+With Rufus, step by step. And what to do if it won't boot.
+
+2
+00:00:04,200 --> 00:00:13,400
+What you need: a USB stick of 8 GB or more (it will be erased),
+the DMOS ISO from dmos.cc/download, Rufus from rufus.ie, and about ten minutes.
+
+3
+00:00:13,900 --> 00:00:25,600
+Step 1: download the ISO and check it. In PowerShell, run Get-FileHash on the file.
+The code must match the SHA-256 published at dmos.cc/download.
+
+4
+00:00:26,200 --> 00:00:36,000
+Step 2: in Rufus, choose your USB stick as the device and select the DMOS ISO.
+Double-check the device if more than one drive is plugged in. Then press START.
+
+5
+00:00:36,500 --> 00:00:46,200
+Step 3: Rufus detects an ISOHybrid image and asks how to write it.
+Choose "Write in DD Image mode".
+
+6
+00:00:46,800 --> 00:00:56,000
+Do not use the "Large FAT32" file system option: older BIOSes will not boot from it.
+It happened to us on a 2011 Toshiba Tecra. In DD mode that choice no longer exists.
+
+7
+00:00:56,600 --> 00:01:06,800
+Step 4: with the stick plugged in, restart and tap the boot menu key.
+Dell, Lenovo, Acer, Toshiba: F12. HP: F9 or Esc. Asus: Esc or F8. MSI: F11.
+
+8
+00:01:07,400 --> 00:01:15,100
+Choose "Try DMOS (English)" for English,
+or the first entry for Portuguese. It starts by itself after a few seconds.
+
+9
+00:01:15,700 --> 00:01:23,400
+The full system, running from the stick. Nothing is written to the disk:
+Windows stays as it was. To leave, shut down and remove the stick.
+
+10
+00:01:24,000 --> 00:01:34,200
+If it won't boot: write it again in DD mode; try another USB port (2.0 on older PCs);
+try another stick or balenaEtcher; black screen? Pick the graphics compatibility mode.
+
+11
+00:01:34,800 --> 00:01:42,300
+The stick is ready. Try DMOS.
+dmos.cc · Download: dmos.cc/download
+

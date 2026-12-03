@@ -3,6 +3,8 @@
 A mesma aplicação companheira do DMOS que existe para [Android](../app-android/), para o iOS 15 ou mais
 recente. A interface é exatamente a mesma (`../app-android/www`): aqui está só a parte nativa.
 
+**Não está publicada no site.** O código fica aqui para quem a quiser compilar.
+
 ## Como está feita
 
 Uma janela com uma `WKWebView` que mostra a página local. O código Swift (`DMOS.swift`) dá à página o
