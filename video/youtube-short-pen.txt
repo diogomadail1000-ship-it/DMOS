@@ -1,0 +1,20 @@
+SHORT: «Linux numa pen, 4 passos»
+Vídeo: dmos-short-pen.mp4 (1080x1920, 24 s), gerado por: node video/render.js video/out short-pen.html dmos-short-pen
+
+TÍTULO
+Linux numa pen USB em 4 passos 💾🐧 (sem apagar o Windows) #Shorts
+
+DESCRIÇÃO
+Como preparar uma pen USB de arranque com Linux, no Windows, com o Rufus: descarregar a ISO, escolher a pen, gravar em modo DD e abrir o menu de arranque. O truque está no passo 3: não use «Large FAT32», porque em computadores antigos a pen não arranca.
+
+🎬 Tutorial completo: https://youtu.be/qKKG3rUPYmA
+⬇️ Descarregar o DMOS (grátis): https://dmos.cc/download/
+🌊 Site: https://dmos.cc/
+
+#DMOS #Linux #Rufus #penUSB #Windows #Shorts
+
+VÍDEO RELACIONADO
+Como criar uma pen USB de arranque com Linux no Windows (Rufus, passo a passo)
+
+ETIQUETAS
+DMOS, Linux, Shorts, pen USB de arranque, Rufus, modo DD, pen bootável, instalar Linux, Debian 13, Linux português
