@@ -1,0 +1,25 @@
+SHORT: «O seu PC não corre o Windows 11?»
+Vídeo: dmos-short-windows11.mp4 (1080x1920, 25 s), gerado por: node video/render.js video/out short-windows11.html dmos-short-windows11
+
+TÍTULO
+O seu PC não corre o Windows 11? Não o deite fora 💻🐧 #Shorts
+
+DESCRIÇÃO
+O Windows 10 ficou sem atualizações e o Windows 11 exige TPM 2.0 e um processador recente. O mesmo computador continua a servir com Linux: grátis, com atualizações de segurança durante anos, e 4 GB de RAM chegam. Com franqueza: o Microsoft Office instalado e os programas da Adobe não correm. Experimente primeiro a partir de uma pen USB, sem tocar no disco.
+
+🎬 Vídeo completo: https://youtu.be/njocnzT8bzA
+💾 Como criar a pen USB: https://youtu.be/qKKG3rUPYmA
+⬇️ Descarregar o DMOS (grátis): https://dmos.cc/download/
+🌊 Site: https://dmos.cc/
+
+#DMOS #Linux #Windows11 #Windows10 #PCantigo #Shorts
+
+VÍDEO RELACIONADO
+O seu PC não corre o Windows 11? Dê-lhe vida nova com Linux (grátis e sem risco)
+
+COMENTÁRIO FIXADO
+🎬 Vídeo completo: https://youtu.be/njocnzT8bzA
+Que computador tem que não aceita o Windows 11? Diga o modelo 👇
+
+ETIQUETAS
+DMOS, Linux, Shorts, Windows 11, Windows 10 fim do suporte, PC antigo, TPM 2.0, alternativa ao Windows, Debian 13, Linux português
