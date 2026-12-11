@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>DMOS: short do PC sem Windows 11</title>
+<!--
+  YouTube Short vertical (1080x1920, ~25 s): o PC que não corre o Windows 11 e a saída com Linux.
+  Resume o vídeo windows10.html, com o mesmo motor de short-pen.html.
+  Gerar: node video/render.js video/out short-windows11.html dmos-short-windows11
+  O texto fica entre y=230 e y=1500 e longe da margem direita, fora das zonas que o YouTube tapa.
+-->
+<style>
+  :root { --text: #E8ECF5; --muted: #B4BCD2; --accent: #2DD4BF; --tide: linear-gradient(120deg, #5EEAD4 0%, #46B6E0 45%, #FF8A70 80%, #FFC38A 100%); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0C1122; color: var(--text); font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+  .scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+  .tide-text { background: var(--tide); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .backdrop { position: absolute; inset: -100px; background: url(../docs/screenshots/4-ambiente-escuro.jpg) 62% 70% / auto 120%; filter: blur(30px) saturate(1.3); }
+  .dim { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(12,17,34,0.35), rgba(12,17,34,0.9)); }
+  .hook { position: absolute; left: 70px; right: 140px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; text-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+  .cap { position: absolute; left: 70px; right: 150px; top: 245px; }
+  .kicker { font-size: 34px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .title { font-size: 84px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; text-shadow: 0 6px 30px rgba(0,0,0,0.45); }
+  .sub { font-size: 40px; font-weight: 600; color: var(--muted); margin-top: 16px; line-height: 1.2; }
+  /* Telemóvel com a captura da aplicação (618x1320). */
+  .phone { position: absolute; left: 50%; top: 600px; width: 440px; height: 940px; margin-left: -260px; border-radius: 54px; background: #05070F; padding: 14px; box-shadow: 0 50px 120px rgba(0,0,0,0.7), 0 0 0 3px rgba(255,255,255,0.12); transform-origin: 50% 60%; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 42px; display: block; }
+  /* Painel de cada passo: um número grande e o que se escolhe. */
+  .num { position: absolute; left: 70px; top: 560px; width: 150px; height: 150px; border-radius: 40px; background: var(--tide); color: #0C1122; font-size: 104px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+  .panel { position: absolute; left: 70px; right: 150px; top: 770px; display: grid; gap: 22px; }
+  .opt { font-size: 46px; font-weight: 800; padding: 30px 34px; border-radius: 34px; background: rgba(17,23,43,0.92); border: 3px solid rgba(255,255,255,0.14); display: flex; align-items: center; gap: 22px; line-height: 1.15; }
+  .opt small { display: block; font-size: 32px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+  .opt .mk { flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; font-weight: 900; }
+  .opt.yes { border-color: var(--accent); box-shadow: 0 0 50px rgba(45,212,191,0.35); }
+  .opt.yes .mk { background: var(--accent); color: #04201C; }
+  .opt.no { opacity: 0.9; border-color: rgba(255,138,112,0.7); }
+  .opt.no .mk { background: #FF8A70; color: #2A0E06; }
+  .opt.key .mk { width: auto; border-radius: 16px; padding: 0 18px; background: rgba(255,255,255,0.14); color: var(--text); border: 2px solid rgba(255,255,255,0.3); font-size: 34px; }
+  .shot { position: absolute; left: 70px; right: 150px; top: 1160px; border-radius: 28px; overflow: hidden; border: 3px solid rgba(255,255,255,0.16); box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+  .shot img { display: block; width: 100%; }
+  .center { position: absolute; left: 70px; right: 140px; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .logo { width: 150px; height: 150px; margin-bottom: 40px; }
+  .big { font-size: 124px; font-weight: 900; letter-spacing: -0.05em; line-height: 0.95; }
+  .facts { display: grid; gap: 22px; margin-top: 56px; width: 100%; }
+  .fact { font-size: 50px; font-weight: 800; padding: 24px 30px; border-radius: 34px; background: rgba(17,23,43,0.92); border: 3px solid rgba(255,255,255,0.14); }
+  .pill { margin-top: 44px; font-size: 56px; font-weight: 900; padding: 24px 50px; border-radius: 999px; background: var(--tide); color: #0C1122; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+<script>
+window.SIZE = [1080, 1920];
+window.MUSIC_BAR = 2.4;
+var CUT = 0.3;
+var SCENES = [
+  { type: "hook", dur: 3.4 },
+  { type: "step", dur: 4.2, n: 1, kicker: "O problema", title: "Fim do Windows 10", sub: "Sem atualizações, e o 11 não o aceita",
+    opts: [["no", "✕", "Exige TPM 2.0"], ["no", "✕", "Exige processador recente"]] },
+  { type: "step", dur: 4.2, n: 2, kicker: "A saída", title: "Linux, no mesmo PC", sub: "Um sistema atual, sem pagar",
+    opts: [["yes", "✓", "Grátis<small>sem licenças nem conta</small>"], ["yes", "✓", "Atualizações de segurança<small>durante anos</small>"], ["key", "4 GB", "de RAM chegam<small>não pede TPM</small>"]] },
+  { type: "step", dur: 4.8, n: 3, kicker: "Os seus programas", title: "O que já lá está", sub: "E o que não corre, com franqueza",
+    opts: [["yes", "✓", "Firefox, LibreOffice, VLC<small>já instalados</small>"], ["yes", "✓", "Spotify, Steam, Chrome<small>a um clique</small>"], ["no", "✕", "Office instalado e Adobe<small>só existem para Windows</small>"]] },
+  { type: "step", dur: 4.4, n: 4, kicker: "Sem risco", title: "Experimente primeiro", sub: "O Windows fica como estava",
+    opts: [["key", "USB", "Arranca de uma pen<small>não toca no disco</small>"]], img: "4-ambiente-escuro" },
+  { type: "cta", dur: 5.2 }
+];
+var stage = document.getElementById("stage");
+var start = 0;
+SCENES.forEach(function (s) {
+  s.start = start; start += s.dur - CUT;
+  var el = document.createElement("div"); el.className = "scene";
+  var bg = '<div class="backdrop"></div><div class="dim"></div>';
+  if (s.type === "hook") {
+    el.innerHTML = bg + '<div class="hook h1" style="top:520px;font-size:140px">O seu PC</div>' +
+      '<div class="hook h2" style="top:680px;font-size:140px">não corre o</div>' +
+      '<div class="hook h3" style="top:850px;font-size:132px"><span class="tide-text">Windows 11</span>?</div>' +
+      '<div class="hook h4" style="top:1080px;font-size:60px;color:var(--muted);font-weight:700;letter-spacing:-0.01em;line-height:1.15">Não o deite fora.<br>Ainda serve, e bem.</div>';
+  } else if (s.type === "step") {
+    el.innerHTML = bg + '<div class="cap"><div class="kicker">' + s.kicker + '</div><div class="title">' + s.title + '</div><div class="sub">' + s.sub + '</div></div>' +
+      '<div class="num">' + s.n + '</div><div class="panel">' + s.opts.map(function (o) {
+        return '<div class="opt ' + o[0] + '"><span class="mk">' + o[1] + '</span><span>' + o[2] + '</span></div>';
+      }).join("") + '</div>' + (s.img ? '<div class="shot"><img src="../docs/screenshots/' + s.img + '.jpg" alt=""></div>' : "");
+  } else {
+    el.innerHTML = bg + '<div class="center"><img class="logo" src="../art/logo.svg" alt="">' +
+      '<div class="big" style="font-size:112px">Vida nova<br><span class="tide-text">para o PC</span></div>' +
+      '<div class="facts"><div class="fact">Grátis e em português</div><div class="fact">Vídeo completo no canal</div></div>' +
+      '<div class="pill">dmos.cc</div></div>';
+  }
+  stage.appendChild(el); s.el = el;
+});
+window.TOTAL = start + CUT;
+
+function clamp(x) { return Math.max(0, Math.min(1, x)); }
+function ease(x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function out(x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); }
+function back(x) { x = clamp(x); var c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+function lerp(a, b, k) { return a + (b - a) * k; }
+function pop(el, local, t0, from) {
+  if (!el) return; var k = clamp((local - t0) / 0.45);
+  el.style.opacity = out(k); el.style.transform = "translateY(" + (1 - out(k)) * 40 + "px) scale(" + lerp(from || 0.85, 1, back(k)) + ")";
+}
+
+window.seek = function (t) {
+  SCENES.forEach(function (s, i) {
+    var local = t - s.start, el = s.el;
+    if (local < 0 || local > s.dur) { el.style.display = "none"; return; }
+    el.style.display = "block"; el.style.zIndex = i;
+    var fin = i === 0 ? 1 : clamp(local / CUT), fout = i === SCENES.length - 1 ? clamp((s.dur - local) / 0.8) : 1;
+    el.style.opacity = Math.min(ease(fin), ease(fout));
+    var p = local / s.dur;
+    if (s.type === "hook") {
+      pop(el.querySelector(".h1"), local, 0.05, 0.6); pop(el.querySelector(".h2"), local, 0.4, 0.6);
+      pop(el.querySelector(".h3"), local, 0.8, 0.6); pop(el.querySelector(".h4"), local, 1.4);
+    } else if (s.type === "step") {
+      pop(el.querySelector(".kicker"), local, 0.1); pop(el.querySelector(".title"), local, 0.22); pop(el.querySelector(".sub"), local, 0.5);
+      pop(el.querySelector(".num"), local, 0.35, 0.4);
+      el.querySelectorAll(".opt").forEach(function (o, j) { pop(o, local, 0.8 + j * 0.5); });
+      var sh = el.querySelector(".shot");
+      if (sh) { var k = out(clamp((local - 1.5) / 0.7)); sh.style.opacity = k; sh.style.transform = "translateY(" + ((1 - k) * 100) + "px) scale(" + lerp(1, 1.04, p) + ")"; }
+    } else {
+      var logo = el.querySelector(".logo"), lk = clamp(local / 0.6);
+      logo.style.opacity = out(lk); logo.style.transform = "scale(" + lerp(0.5, 1, back(lk)) + ")";
+      pop(el.querySelector(".big"), local, 0.2, 0.7);
+      el.querySelectorAll(".fact").forEach(function (f, j) { pop(f, local, 0.8 + j * 0.35); });
+      var pill = el.querySelector(".pill"); pop(pill, local, 1.6);
+      if (local > 2.2) pill.style.transform += " scale(" + (1 + 0.03 * Math.sin((local - 2.2) * 5)) + ")";
+    }
+  });
+};
+window.thumbnail = function () { window.seek(2.6); };
+window.seek(location.hash ? parseFloat(location.hash.slice(1)) || 0 : 0);
+</script>
+</body>
+</html>
