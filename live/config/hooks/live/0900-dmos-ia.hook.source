@@ -1,0 +1,9 @@
+#!/bin/sh
+# Keeps out of the source archive what is not source: the model that DMOS IA runs on the
+# computer (2.8 GB of weights) and the compiled llama.cpp. scripts/build.sh puts both in the
+# build tree, and live-build copies that whole tree into the archive. Where they come from, and
+# how llama.cpp is built, is in scripts/build.sh and in model.json, which do stay.
+# live-build runs this inside source/, before the archive is written.
+set -e
+rm -rf live/config/includes.binary/dmos-ia live/config/includes.chroot_after_packages/usr/lib/dmos-ia/llama
+find live -name __pycache__ -type d -prune -exec rm -rf {} +

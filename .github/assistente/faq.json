@@ -71,7 +71,7 @@
         "ventoy",
         "gravar a iso"
       ],
-      "resposta": "Grave a ISO com o [Rufus](https://rufus.ie) e, quando ele perguntar, escolha o **modo DD**. Não use a opção «Large FAT32»: as BIOS de computadores antigos (por exemplo um Toshiba Tecra de 2011) não arrancam dessa pen. Também pode usar o [balenaEtcher](https://etcher.balena.io). ⚠️ A gravação apaga tudo o que estiver na pen.\n\nDepois reinicie o computador com a pen ligada e abra o menu de arranque (normalmente **F12**, **F11** ou **Esc**, conforme o computador) para escolher a pen.\n\n🎬 Vídeo passo a passo: https://youtu.be/qKKG3rUPYmA"
+      "resposta": "A ISO do DMOS 1.3 tem cerca de 5,7 GB: use uma pen de **8 GB ou mais**.\n\nGrave a ISO com o [Rufus](https://rufus.ie) e, quando ele perguntar, escolha o **modo DD**. Não use a opção «Large FAT32»: as BIOS de computadores antigos (por exemplo um Toshiba Tecra de 2011) não arrancam dessa pen. Também pode usar o [balenaEtcher](https://etcher.balena.io). ⚠️ A gravação apaga tudo o que estiver na pen.\n\nDepois reinicie o computador com a pen ligada e abra o menu de arranque (normalmente **F12**, **F11** ou **Esc**, conforme o computador) para escolher a pen.\n\n🎬 Vídeo passo a passo: https://youtu.be/qKKG3rUPYmA"
     },
     {
       "id": "instalar",
@@ -90,7 +90,7 @@
         "apagar disco",
         "como instalar"
       ],
-      "resposta": "Na sessão de demonstração, abra o ícone **Instalar o DMOS**, no canto do ambiente de trabalho, e siga os passos: localização, teclado, partições, utilizador e resumo. A instalação ocupa cerca de 7 GB e pede um disco com pelo menos 15 GB.\n\n⚠️ A opção **Apagar disco** apaga tudo o que estiver nesse disco. Faça uma cópia de segurança antes de instalar num computador real. A instalação ao lado de outro sistema (dual boot) e o disco encriptado ainda não foram testados.\n\n🎬 Tutorial, passo 5: https://youtu.be/glLq_Hi9V1A?t=96"
+      "resposta": "Na sessão de demonstração, abra o ícone **Instalar o DMOS**, no canto do ambiente de trabalho, e siga os passos: localização, teclado, partições, utilizador e resumo. A instalação ocupa cerca de 10 GB e pede um disco com pelo menos 15 GB.\n\n⚠️ A opção **Apagar disco** apaga tudo o que estiver nesse disco. Faça uma cópia de segurança antes de instalar num computador real. A instalação ao lado de outro sistema (dual boot) e o disco encriptado ainda não foram testados.\n\n🎬 Tutorial, passo 5: https://youtu.be/glLq_Hi9V1A?t=96"
     },
     {
       "id": "descarregar",
@@ -106,7 +106,7 @@
         "google drive",
         "onde esta a iso"
       ],
-      "resposta": "⬇️ A ISO do DMOS 1.2 descarrega-se em https://dmos.cc/download/ (2,9 GB, alojada no Google Drive).\n\nO Google mostra um aviso a dizer que não verifica vírus em ficheiros grandes: é normal, escolha **«Transferir mesmo assim»**.\n\nPara confirmar que chegou inteira, compare o código SHA-256 com o que está nessa página. No Linux:\n\n```bash\nsha256sum dmos-1.2-mare-amd64.hybrid.iso\n```\n\nNo Windows, use `Get-FileHash dmos-1.2-mare-amd64.hybrid.iso` no PowerShell.\n\nSe o Google disser que o ficheiro atingiu o limite de transferências, tente de novo dentro de algumas horas."
+      "resposta": "⬇️ A ISO do DMOS 1.3 descarrega-se em https://dmos.cc/download/ (alojada no Google Drive).\n\nTem cerca de **5,7 GB** (a 1.2 tinha 2,9 GB), porque passou a trazer o modelo da DMOS IA, que ocupa 2,8 GB. Para a gravar numa pen, precisa de uma de 8 GB ou mais.\n\nO Google mostra um aviso a dizer que não verifica vírus em ficheiros grandes: é normal, escolha **«Transferir mesmo assim»**.\n\nPara confirmar que chegou inteira, compare o código SHA-256 com o que está nessa página. No Linux:\n\n```bash\nsha256sum dmos-1.3-mare-amd64.hybrid.iso\n```\n\nNo Windows, use `Get-FileHash dmos-1.3-mare-amd64.hybrid.iso` no PowerShell.\n\nSe o Google disser que o ficheiro atingiu o limite de transferências, tente de novo dentro de algumas horas."
     },
     {
       "id": "tema",
@@ -144,20 +144,132 @@
     },
     {
       "id": "ia",
-      "titulo": "DMOS IA (assistente de pesquisa com o Claude)",
+      "titulo": "DMOS IA (assistente de inteligência artificial)",
       "palavras": [
         "dmos ia",
         "dmos ai",
         "inteligencia artificial",
+        "assistente de ia",
+        "pergunte a ia",
+        "gemma",
+        "llama.cpp",
         "claude",
         "anthropic",
-        "chave da api",
-        "api key",
         "assistente de pesquisa",
         "chatgpt",
         "chatbot"
       ],
-      "resposta": "A **DMOS IA** chegou no DMOS 1.2 e está na dock. Faz-se uma pergunta e a resposta vem com as páginas em que se baseia. Quem responde é o **Claude**, da Anthropic, que pesquisa na web quando é preciso.\n\nPara a usar precisa de uma **chave da API da Anthropic**, que é sua e se paga à utilização:\n\n1. Crie a conta e a chave em https://platform.claude.com/settings/keys\n2. Abra a DMOS IA, cole a chave e carregue em **Guardar**\n\nA ISO não traz chave nenhuma. A chave fica só no seu computador e é enviada apenas à Anthropic, tal como as perguntas que fizer. Nas definições da aplicação (a roda dentada) escolhe o modelo e pode **esquecer a chave**.\n\n⚠️ A IA pode errar: confirme nas fontes o que for importante. Não cole a sua chave em Issues nem nas Discussões."
+      "resposta": "A **DMOS IA** é o assistente do ambiente de trabalho e está na dock. A partir do DMOS 1.3 **funciona logo, sem conta, sem chave e sem internet**: abra-a e faça a pergunta por palavras suas. No DMOS Hub, o campo **«Pergunte à IA…»** abre-a já com a pergunta feita.\n\nA IA corre no próprio computador. O DMOS traz um modelo de inteligência artificial, o **Gemma 4 E2B**, da Google, de licença livre (Apache 2.0), posto a correr pelo llama.cpp. Nada do que escreve sai do computador, e a aplicação não guarda as conversas em disco.\n\nÉ um modelo pequeno. Ajuda a perceber um assunto, a escrever ou melhorar um texto, ou a resolver um problema no sistema, mas sabe menos e engana-se mais do que os modelos grandes, e não pesquisa na web. Pede um computador com 4 GB de memória ou mais.\n\nNa 1.2, a DMOS IA usava o Claude, da Anthropic, com uma chave paga, e pesquisava na web. A 1.3 deixou as duas coisas e corrige uma falha de segurança da DMOS IA: quem tem a 1.2 instalada só recebe a correção instalando a 1.3.\n\n⚠️ As respostas são geradas por IA e podem estar erradas: confirme o que for importante."
+    },
+    {
+      "id": "ia-requisitos",
+      "titulo": "DMOS IA: o que o computador precisa",
+      "palavras": [
+        "requisitos da ia",
+        "pouca memoria",
+        "memoria livre",
+        "memoria para a ia",
+        "ocupa memoria",
+        "ia lenta",
+        "ia esta lenta",
+        "ia muito lenta",
+        "ia demora",
+        "demora a responder",
+        "responde devagar",
+        "resposta lenta",
+        "respostas lentas",
+        "a preparar a ia"
+      ],
+      "resposta": "A IA que vem com o DMOS 1.3 corre no próprio computador. Pede um PC de 64 bits com **4 GB de memória ou mais**. Com menos, a aplicação avisa e oferece em alternativa os modelos alojados pela NVIDIA, que pedem internet e uma chave gratuita, só sua.\n\n- Enquanto é usado, o modelo ocupa cerca de 1,7 GB de memória. Sai da memória dez minutos depois da última pergunta e quando se fecha a janela.\n- Se a DMOS IA disser que não há memória livre suficiente, feche outras aplicações e tente de novo.\n- A velocidade depende do processador. Num computador de secretária recente, escreve mais depressa do que se lê. Funciona em qualquer processador de 64 bits, mas é mais rápida nos que têm AVX2 (os Intel Core desde 2013 e todos os AMD Ryzen) e quatro núcleos ou mais; nos mais antigos, nos de dois núcleos e em muitos Celeron e Pentium, demora a começar a responder e escreve devagar.\n- Antes da primeira resposta, a janela mostra «A preparar a IA deste computador…» enquanto carrega o modelo. Na sessão de demonstração, o modelo é lido da pen ou do disco de onde o sistema arrancou.\n\nSe for lenta de mais no seu computador, diga-nos o processador e a memória que tem: abra o Konsole, corra `fastfetch` e cole o resultado."
+    },
+    {
+      "id": "ia-respostas",
+      "titulo": "DMOS IA: respostas erradas, simples ou desatualizadas",
+      "palavras": [
+        "resposta errada",
+        "respostas erradas",
+        "resposta fraca",
+        "respostas fracas",
+        "engana-se",
+        "inventa",
+        "alucina",
+        "alucinacoes",
+        "desatualizada",
+        "desatualizadas",
+        "desatualizado",
+        "nao pesquisa",
+        "pesquisa na web",
+        "pesquisar na web",
+        "sem fontes",
+        "mostra fontes"
+      ],
+      "resposta": "A IA que vem com o DMOS 1.3 é um **modelo pequeno**, que corre no próprio computador. Sabe menos e engana-se mais do que os modelos grandes alojados na internet.\n\nTambém **não pesquisa na web** nem mostra fontes: responde só com o que aprendeu, por isso não conhece as notícias mais recentes. A janela avisa sempre que as respostas são geradas por IA e podem estar erradas. Confirme o que for importante.\n\nO que pode fazer:\n\n- Numa conversa longa, o modelo do computador só lê a parte mais recente. Comece uma **Nova conversa**.\n- Para respostas melhores, pode ligar os modelos alojados pela NVIDIA: nas definições da DMOS IA, em **«Onde corre a IA»**, escolha **Na NVIDIA**. É opcional e pede internet e uma chave gratuita, que é só sua. Nesse caso, as perguntas e as respostas seguem para a NVIDIA.\n\nOs modelos da NVIDIA também não pesquisam na web."
+    },
+    {
+      "id": "ia-nvidia",
+      "titulo": "DMOS IA: respostas melhores com os modelos da NVIDIA (opcional)",
+      "palavras": [
+        "modelos da nvidia",
+        "modelo da nvidia",
+        "na nvidia",
+        "chave nvidia",
+        "conta da nvidia",
+        "conta nvidia",
+        "opcao da nvidia",
+        "ia da nvidia",
+        "api da nvidia",
+        "usar a nvidia",
+        "ligar a nvidia",
+        "nvapi",
+        "nemotron",
+        "inkling",
+        "kimi",
+        "build.nvidia.com",
+        "chave da nvidia",
+        "chave gratuita",
+        "chave da api",
+        "api key",
+        "esquecer a chave",
+        "ia.key",
+        "respostas melhores",
+        "melhores respostas",
+        "onde corre a ia"
+      ],
+      "resposta": "É **opcional**: a DMOS IA funciona sem isto. Quem quiser respostas melhores pode usar modelos de inteligência artificial alojados pela **NVIDIA**, sem custos, com uma chave gratuita que é só sua. Precisa de internet.\n\n1. Abra as definições da DMOS IA e, em **«Onde corre a IA»**, escolha **Na NVIDIA** em vez de **Neste computador**.\n2. Crie a conta gratuita e a chave em https://build.nvidia.com/settings/api-keys (só para maiores de idade; a NVIDIA pode pedir para confirmar o telemóvel).\n3. Cole a chave na DMOS IA (começa por `nvapi-`) e carregue em **Guardar**.\n\nO que convém saber antes:\n\n- As perguntas e as respostas seguem para a NVIDIA, nos EUA, que as regista e pode usá-las para melhorar os seus produtos. Não escreva dados pessoais nem confidenciais.\n- É o acesso de experimentação da NVIDIA, para testar e avaliar: tem um limite de cerca de 40 pedidos por minuto e não tem garantia de continuidade. Aplicam-se os [termos da NVIDIA](https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf).\n- A ISO não traz chave nenhuma. A sua fica só no seu computador, em `~/.config/dmos/ia.key`, e apaga-se nas definições da aplicação, em **Esquecer a chave**. Não a partilhe nem a cole em Issues ou nas Discussões.\n- Por omissão responde o **Nemotron 3 Ultra**. Também pode escolher o Nemotron 3.5 Super, o Inkling 2 Small ou o Kimi K3.1 Pro, ou escrever o nome de outro modelo do catálogo da NVIDIA. Quando um modelo é retirado, a DMOS IA passa ao seguinte.\n- Enquanto a IA correr no computador, a NVIDIA nunca é contactada. Para voltar a isso, escolha **Neste computador** nas definições.\n\nSe a NVIDIA recusar uma chave acabada de criar, confirme em https://build.nvidia.com que a conta está verificada."
+    },
+    {
+      "id": "ia-modelo-em-falta",
+      "titulo": "DMOS IA: falta o modelo (a IA do computador não está instalada)",
+      "palavras": [
+        "ia nao esta instalada",
+        "nao esta instalada neste sistema",
+        "ia que corre no computador",
+        "falta o modelo",
+        "modelo em falta",
+        "sem modelo",
+        "sem o modelo",
+        "nao tem o modelo",
+        "nao encontra o modelo",
+        "toram",
+        "gguf",
+        "pasta dmos-ia"
+      ],
+      "resposta": "Se a DMOS IA disser **«A IA que corre no computador não está instalada neste sistema»**, falta o ficheiro do modelo.\n\nA partir do DMOS 1.3, o modelo vem na ISO como um ficheiro à parte, na pasta `dmos-ia`, e o instalador copia-o para o disco. Na sessão de demonstração é lido da pen ou do disco de onde o sistema arrancou. Fica em falta em dois casos:\n\n- O sistema foi instalado a partir de uma ISO sem esse ficheiro.\n- O sistema foi arrancado com `toram=filesystem.squashfs`, que só copia o sistema para a memória. (Com `toram` simples o modelo vai também, e são precisos cerca de 6 GB de memória livre.)\n\nO que fazer:\n\n- Use os modelos alojados pela NVIDIA: a própria DMOS IA oferece essa alternativa, que também está nas definições, em **«Onde corre a IA»**. Precisa de internet e de uma chave gratuita, que é só sua.\n- Ou volte a instalar a partir da ISO completa (cerca de 5,7 GB), depois de confirmar o código SHA-256 com o da [página de descarga](https://dmos.cc/download/).\n\nSe continuar, diga-nos se está na sessão de demonstração ou num sistema instalado, e como gravou a pen."
+    },
+    {
+      "id": "ia-privacidade",
+      "titulo": "DMOS IA: privacidade",
+      "palavras": [
+        "privacidade",
+        "privada",
+        "os meus dados",
+        "dados pessoais",
+        "guarda as conversas",
+        "conversas guardadas",
+        "historico de conversas",
+        "sai do computador"
+      ],
+      "resposta": "Com a IA a correr **neste computador**, que é como a DMOS IA vem no DMOS 1.3, nada do que escreve sai do computador: funciona sem internet e a NVIDIA nunca é contactada. A aplicação não guarda as conversas em disco.\n\nSó se escolher **Na NVIDIA** nas definições, o que é opcional e pede a sua própria chave, é que as perguntas e as respostas seguem para a NVIDIA, nos EUA, que as regista e pode usá-las para melhorar os seus produtos. Nesse caso, não escreva dados pessoais nem confidenciais. A chave fica em `~/.config/dmos/ia.key`, que só o seu utilizador consegue ler, e apaga-se nas definições da aplicação.\n\nNa 1.3, as respostas também não carregam imagens nem HTML. Na 1.2, uma resposta podia trazer uma imagem que a janela ia buscar à internet sem ninguém clicar: quem tem a 1.2 instalada só recebe esta correção instalando a 1.3."
     },
     {
       "id": "atalhos",
@@ -178,6 +290,12 @@
       "palavras": [
         "secure boot",
         "nvidia",
+        "placa nvidia",
+        "placas nvidia",
+        "grafica nvidia",
+        "geforce",
+        "rtx",
+        "gtx",
         "amd",
         "intel",
         "placa grafica",
@@ -232,7 +350,7 @@
         "live-build",
         "lb build"
       ],
-      "resposta": "No Windows com o WSL 2, abra o PowerShell na pasta do projeto e corra `.\\build.ps1`. Precisa de cerca de 20 GB livres e demora perto de 20 minutos. A ISO fica em `dist\\`. Os passos todos estão no [README](https://github.com/diogomadail1000-ship-it/DMOS#compilar-a-iso)."
+      "resposta": "No Windows com o WSL 2, abra o PowerShell na pasta do projeto e corra `.\\build.ps1`. Precisa de cerca de 50 GB livres e demora perto de 20 minutos. A partir da 1.3, a primeira compilação também compila o llama.cpp e descarrega o modelo da DMOS IA (2,8 GB); os dois ficam guardados para as compilações seguintes. A ISO fica em `dist\\`. Os passos todos estão no [README](https://github.com/diogomadail1000-ship-it/DMOS#compilar-a-iso)."
     },
     {
       "id": "android",

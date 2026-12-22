@@ -1,5 +1,94 @@
 # Notas de versão
 
+## 1.3 «Maré» (23 de dezembro de 2026)
+
+### Novidades
+
+- **A DMOS IA funciona logo, sem conta, sem chave e sem internet.** O DMOS passa a trazer um modelo
+  de inteligência artificial que corre no próprio computador: o Gemma 4 E2B, da Google, de licença
+  livre (Apache 2.0), posto a correr pelo llama.cpp. Abre-se a aplicação e pergunta-se. Nada do
+  que se escreve sai do computador, e a aplicação não guarda as conversas em disco.
+- **É um modelo pequeno, e a janela di-lo.** Ajuda a perceber um assunto, a escrever um texto ou
+  a resolver um problema no sistema, mas sabe menos e engana-se mais do que os modelos grandes.
+  Pede um computador com 4 GB de memória ou mais; com menos, a aplicação avisa e oferece a
+  alternativa abaixo. O modelo sai da memória dez minutos depois da última pergunta.
+- **Quem quiser respostas melhores pode ligar os modelos da NVIDIA.** Nas definições da DMOS IA
+  escolhe-se onde corre a IA: neste computador ou nos modelos alojados pela NVIDIA, sem custos,
+  com a chave gratuita de cada pessoa, criada em build.nvidia.com. A ISO não traz chave nenhuma,
+  e enquanto a IA correr no computador a NVIDIA não é contactada. Por omissão responde o
+  Nemotron 3 Ultra; há mais três modelos, e pode escrever-se o nome de qualquer outro do catálogo.
+  Quando um modelo é retirado, a DMOS IA passa ao seguinte da lista.
+- **Avisos claros antes de colar a chave.** O acesso gratuito da NVIDIA é de experimentação: só
+  para maiores de idade, com limite de pedidos e sem garantia de continuidade. As perguntas e as
+  respostas seguem para a NVIDIA, nos EUA, que as regista e pode usá-las para melhorar os seus
+  produtos. A janela diz tudo isto e tem ligações para os termos e para a política de privacidade
+  da NVIDIA.
+- **A DMOS IA deixa de ser paga e de pesquisar na web.** Na 1.2 usava o Claude, da Anthropic, com
+  uma chave paga. Agora responde com o que o modelo sabe, sem fontes: não conhece as notícias
+  mais recentes, e diz isso mesmo quando a pergunta depende delas.
+- **A ISO cresce.** O modelo ocupa 2,8 GB: a ISO passa de 2,9 GB para cerca de 5,7 GB, e o
+  sistema instalado de cerca de 7 GB para cerca de 10 GB. O modelo vai na ISO como um ficheiro à
+  parte, e o instalador copia-o para o disco.
+
+### Segurança
+
+- **Corrigida uma falha da DMOS IA da 1.2.** Uma resposta podia trazer uma imagem, e a janela ia
+  buscá-la à internet sem ninguém clicar. Como a 1.2 pesquisava na web, o texto de uma página
+  podia levar o modelo a pôr na resposta uma imagem com um endereço à escolha de quem escreveu
+  essa página, e esse endereço podia levar consigo partes da conversa. Na 1.3 as respostas não
+  carregam imagens nem HTML, e todo o restante texto da janela é mostrado como texto simples.
+  Quem tem a 1.2 instalada só recebe esta correção instalando a 1.3.
+- A pergunta feita no DMOS Hub deixou de aparecer na lista de processos do sistema.
+- A chave nunca segue um redirecionamento: se a API responder com outro endereço, o pedido falha
+  em vez de levar a chave para lá.
+- A DMOS IA já não inclui o SDK da Anthropic nem bibliotecas do PyPI: fala com a NVIDIA só com a
+  biblioteca padrão do Python.
+- O programa que corre o modelo no computador (llama.cpp 1.2.0) é compilado para o DMOS a partir
+  de um commit fixo, sem página web. É sempre arrancado em modo offline, em que não faz pedidos à
+  rede, e não abre nenhuma porta: a aplicação fala com ele por um socket numa pasta que só o
+  utilizador consegue abrir, e ele termina quando a janela fecha. O modelo é descarregado de um
+  endereço fixo e conferido pelo SHA-256 antes de entrar na ISO.
+- Quem escolheu a IA do computador nunca é passado para a NVIDIA sem o saber: se o modelo deixar
+  de poder correr, a aplicação avisa e não usa uma chave guardada de outra altura.
+- **Quem vem da 1.2:** a chave da Anthropic deixa de ser usada e nunca é enviada. Fica em
+  `~/.config/dmos/ia.key`; pode apagar esse ficheiro e revogar a chave na sua conta.
+
+### Correções
+
+- No arranque em BIOS, o menu podia aparecer a 640x480, com o título por cima da primeira entrada.
+  Passa a pedir 1024x768 quando o ecrã não oferece os modos mais largos.
+- O LibreOffice abria com um aspeto antigo, fora do tema do DMOS, por faltar o pacote que o
+  integra no Plasma. Passa a vir instalado.
+
+### Testes
+
+- A IA que corre no computador foi testada no VMware Workstation com o modelo verdadeiro, sem
+  rede: na sessão de demonstração, numa instalação completa, no sistema instalado (também depois
+  de reiniciar), com a ISO copiada para um disco como para uma pen, em UEFI e em BIOS, e em
+  máquinas com 2 e 3 GB de memória, onde a aplicação avisa em vez de correr o modelo. Os cliques e
+  as teclas foram dados dentro da sessão. A instalação, o arranque a partir de um disco e os
+  ensaios com pouca memória foram feitos com a primeira compilação da 1.3; a publicada foi
+  testada na sessão de demonstração.
+- As instruções dadas ao modelo foram afinadas lendo cerca de 1300 respostas. O modelo continua a
+  enganar-se em contas e conversões, e a inventar pormenores do DMOS que não lhe foram dados.
+- A opção da NVIDIA foi testada contra um servidor de ensaio incluído no repositório
+  (`scripts/fake_nvidia.py`), **sem chave verdadeira**: chave recusada, chave sem acesso e chave
+  aceite, respostas, mudança de modelo e uma resposta com imagens, que não fez nenhum pedido à
+  internet. A ligação ao serviço da NVIDIA propriamente dita não foi experimentada.
+- Por testar: hardware real, uma pen USB a sério e o Secure Boot. O pormenor está no
+  [README](README.md#o-que-foi-testado).
+
+### Limites conhecidos
+
+- Cada pergunta feita no DMOS Hub abre uma janela nova da DMOS IA, mesmo que já haja uma aberta.
+- Com 4 GB de memória, o modelo cabe, mas o sistema fica perto do limite: com muitos programas
+  abertos, as respostas ficam lentas.
+
+### Atualizações
+
+- Pacotes do Debian 13 «trixie» atualizados até à data da compilação, com as correções de
+  segurança publicadas desde a 1.2.
+
 ## 1.2 «Maré» (16 de novembro de 2026)
 
 ### Novidades

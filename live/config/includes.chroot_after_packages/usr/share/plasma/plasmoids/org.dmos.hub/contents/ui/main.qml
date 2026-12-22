@@ -50,10 +50,15 @@ PlasmoidItem {
         return pt ? "há " + days + " dias" : days + " days ago"
     }
 
-    // Hands a question to DMOS IA. The text goes through a shell, hence the quoting.
+    // Hands a question to DMOS IA. The text goes through a shell, hence the quoting. It
+    // travels in the environment and the shell is replaced by the app at once, so the
+    // question is in a command line that other accounts on the machine can read only for
+    // the instant of the launch, not for as long as the window is open.
+    // The number in front makes each command a new one: one that is still running (a window
+    // left open) would not be started a second time.
     function askAi(question) {
         question = question.trim()
-        if (question) shell.run("dmos-ia --ask '" + question.replace(/'/g, "'\\''") + "'")
+        if (question) shell.run(": " + Date.now() + "; DMOS_IA_ASK='" + question.replace(/'/g, "'\\''") + "' exec dmos-ia")
     }
 
     // Fetches every enabled feed, merges them and keeps the most recent headlines.
@@ -149,6 +154,7 @@ PlasmoidItem {
             spacing: 0
 
             Text {
+                textFormat: Text.PlainText
                 text: Qt.formatTime(root.now, "HH:mm")
                 color: root.textColor
                 font.family: "Inter Display"
@@ -157,6 +163,7 @@ PlasmoidItem {
                 font.letterSpacing: -2
             }
             Text {
+                textFormat: Text.PlainText
                 Layout.fillWidth: true
                 text: Qt.locale().toString(root.now, Qt.locale().name.indexOf("pt") === 0 ? "dddd, d 'de' MMMM" : "dddd, d MMMM")
                 color: root.dimColor
@@ -164,6 +171,7 @@ PlasmoidItem {
                 font.pixelSize: Kirigami.Units.gridUnit * 1.0
             }
             Text {
+                textFormat: Text.PlainText
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 Layout.fillWidth: true
                 text: root.greeting()
@@ -185,6 +193,7 @@ PlasmoidItem {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     text: root.t("Notícias", "News")
                     color: root.textColor
@@ -239,6 +248,7 @@ PlasmoidItem {
                         anchors.margins: Kirigami.Units.largeSpacing * 0.7
                         spacing: 3
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: modelData.source.toUpperCase() + (modelData.time ? "  ·  " + root.ago(modelData.time) : "")
                             color: root.accent
@@ -248,6 +258,7 @@ PlasmoidItem {
                             font.letterSpacing: 0.6
                         }
                         Text {
+                            textFormat: Text.PlainText
                             Layout.fillWidth: true
                             text: modelData.title
                             color: root.textColor
@@ -263,7 +274,8 @@ PlasmoidItem {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Qt.openUrlExternally(modelData.link)
+                        // A feed decides what its links are: only web pages are opened.
+                        onClicked: if (/^https?:\/\//i.test(modelData.link)) Qt.openUrlExternally(modelData.link)
                     }
                 }
             }
@@ -283,6 +295,7 @@ PlasmoidItem {
                     opacity: 0.8
                 }
                 Text {
+                    textFormat: Text.PlainText
                     Layout.fillWidth: true
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
@@ -303,6 +316,7 @@ PlasmoidItem {
                     radius: height / 2
                     color: chooseArea.containsMouse ? Qt.lighter(root.accent, 1.1) : root.accent
                     Text {
+                        textFormat: Text.PlainText
                         id: chooseLabel
                         anchors.centerIn: parent
                         text: root.t("Escolher fontes", "Choose sources")
@@ -359,6 +373,7 @@ PlasmoidItem {
                         text = ""
                     }
                     Text {
+                        textFormat: Text.PlainText
                         anchors.fill: parent
                         verticalAlignment: Text.AlignVCenter
                         visible: askField.text.length === 0

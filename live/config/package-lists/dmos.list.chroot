@@ -37,12 +37,13 @@ qml6-module-org-kde-plasma-plasma5support
 qml6-module-org-kde-networkmanager
 qml6-module-org-kde-coreaddons
 
-# Runtime for DMOS IA (its Anthropic SDK comes from the 0550 hook)
+# Runtime for DMOS IA (the 0550 hook checks that it loads)
 python3-pyside6.qtcore
 python3-pyside6.qtgui
 python3-pyside6.qtwidgets
 python3-pyside6.qtqml
 python3-pyside6.qtquick
+libgomp1
 
 # Look and feel
 fonts-inter
@@ -71,6 +72,7 @@ libreoffice-writer
 libreoffice-calc
 libreoffice-impress
 libreoffice-qt6
+libreoffice-kf6
 libreoffice-l10n-pt
 
 # Installer

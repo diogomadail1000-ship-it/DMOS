@@ -1,0 +1,34 @@
+#!/bin/sh
+# Runs the program that DMOS IA uses to answer on this computer, and ends it when the app goes away.
+#
+#   llama-run PROGRAM [ARGUMENTS...]
+#
+# The app keeps the other end of this script's standard input and never writes to it. When the
+# app ends, however it ends, that input closes: the program is then told to stop, so a model of
+# several gigabytes never stays in memory with nobody to ask it anything.
+# The folder the app made for the program's socket and log (DMOS_IA_PLACE) goes with it: an app
+# that was killed cannot remove it itself.
+# It runs at a low priority, so that the desktop keeps answering while it computes.
+exec 3<&0
+nice -n 10 "$@" < /dev/null 3<&- &
+program=$!
+tidy() {
+    case "${DMOS_IA_PLACE:-}" in
+        */dmos-ia-*) rm -rf -- "$DMOS_IA_PLACE" ;;
+    esac
+}
+{
+    while read -r _; do :; done <&3
+    # Before the program is told to stop: once it ends, this part of the script is ended too.
+    tidy
+    kill "$program" 2> /dev/null
+    sleep 3
+    kill -9 "$program" 2> /dev/null
+} &
+watcher=$!
+# A session that ends signals this script and the part above at once: the folder goes here too.
+trap 'tidy; kill "$program" 2> /dev/null' TERM INT HUP
+wait "$program"
+status=$?
+kill "$watcher" 2> /dev/null
+exit "$status"

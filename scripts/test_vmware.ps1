@@ -9,17 +9,20 @@
 #   .\scripts\test_vmware.ps1 input "click 960 540 type ola key enter"
 #                                                            real clicks and keys (see guest_input.py)
 #   .\scripts\test_vmware.ps1 stop
-# Uses the live account (dmos / live), so it only works on the live ISO, not on an installed system.
+# Uses the live account (dmos / live) unless -GuestUser and -GuestPass name another: for an installed
+# system, the account made during the installation (it has to be the first one, with user id 1000).
 param(
     [Parameter(Mandatory)][ValidateSet("start", "wait", "shot", "run", "out", "put", "script", "input", "stop")][string]$Action,
     [string]$Arg,
     [string]$Arg2,
-    [string]$Vmx = "$env:USERPROFILE\Documents\Virtual Machines\DMOS 1.2 (live)\DMOS 1.2 (live).vmx",
-    [string]$Lang = "pt_PT.UTF-8"
+    [string]$Vmx = "$env:USERPROFILE\Documents\Virtual Machines\DMOS 1.3 (live)\DMOS 1.3 (live).vmx",
+    [string]$Lang = "pt_PT.UTF-8",
+    [string]$GuestUser = "dmos",
+    [string]$GuestPass = "live"
 )
 $ErrorActionPreference = "Stop"
 $vmrun = "C:\Program Files\VMware\VMware Workstation\vmrun.exe"
-$guest = @("-T", "ws", "-gu", "dmos", "-gp", "live")
+$guest = @("-T", "ws", "-gu", $GuestUser, "-gp", $GuestPass)
 # The Plasma session's environment, which vmrun does not provide: copied from plasmashell
 # (it has XAUTHORITY and the rest), with a minimal fallback for before the shell is up.
 $envs = "export XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 " +

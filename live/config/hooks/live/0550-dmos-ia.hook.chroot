@@ -1,22 +1,43 @@
 #!/bin/sh
-# DMOS IA talks to Claude through Anthropic's official Python SDK. Debian does not package
-# it, so it is fetched from PyPI at build time into a directory of its own, next to the app.
+# DMOS IA answers with a model that runs on the computer: llama.cpp, which scripts/build.sh
+# builds and puts in the image, and the model itself, which the same script puts on the ISO
+# next to the system (and asks one thing, to see that the two work together). For who has a
+# key, DMOS IA can also ask NVIDIA's models, with Python's standard library alone.
 set -e
 
-VENDOR=/usr/lib/dmos-ia/vendor
+# The build must fail here, not on someone's desktop, if a module that the app or its window
+# needs is missing, if the window does not load, or if the program that runs the model does not
+# start with what the image has. Nothing is shown and nothing leaves the machine.
+QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QML_DISABLE_DISK_CACHE=1 python3 -I -B -c "
+import importlib.util, os, subprocess, sys
+spec = importlib.util.spec_from_file_location('dmos_ia', '/usr/lib/dmos-ia/dmos_ia.py')
+app = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(app)
+assert app.API_URL == app.NVIDIA and app.MODELS, 'DMOS IA is not set up for NVIDIA'
+qt = app.QApplication(['dmos-ia'])
+assert '<img' not in app.render('**a** ![b](http://example.org/c.png)').lower(), 'a picture survives rendering'
 
-# pip is only needed here: whatever installing it adds leaves the image again.
-dpkg-query -W -f='${Package}\n' | sort > /tmp/dmos-ia-before
-apt-get install -y --no-install-recommends python3-pip
-dpkg-query -W -f='${Package}\n' | sort > /tmp/dmos-ia-after
+local = app.Local()
+about = local.about
+assert about and len(about.get('sha256', '')) == 64 and about.get('size', 0) > 0 and about.get('source', '').startswith('https://'), \
+    'the model on the computer is not described (model.json)'
+assert os.access(app.RUN, os.X_OK), 'llama-run cannot be run'
+version = subprocess.run([app.LLAMA, '--version'], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+assert version.returncode == 0, 'llama.cpp does not start in the image: ' + version.stderr[-400:]
+for name in ('copyright', 'llama.cpp/LICENSE', 'llama.cpp/AUTHORS', 'llama.cpp/LICENSE-jsonhpp',
+             'llama.cpp/LICENSE-cpp-httplib', 'llama.cpp/LICENSE-wuffs'):
+    assert os.path.getsize('/usr/share/doc/dmos-ia/' + name) > 500, 'missing notice: ' + name
+assert about['file'] in open('/etc/calamares/modules/unpackfs.conf').read(), 'the installer does not copy the model'
 
-rm -rf "$VENDOR"
-PIP_BREAK_SYSTEM_PACKAGES=1 python3 -m pip install --no-cache-dir --target "$VENDOR" 'anthropic>=2.5,<3'
-python3 -m pip list --path "$VENDOR" --format=freeze > "$VENDOR/VERSIONS.txt"
-
-apt-get purge -y $(comm -13 /tmp/dmos-ia-before /tmp/dmos-ia-after)
-rm -f /tmp/dmos-ia-before /tmp/dmos-ia-after
-
-# The build must fail here, not on someone's desktop, if the SDK does not load.
-python3 -c "import sys; sys.path.insert(0, '$VENDOR'); import anthropic; print('anthropic', anthropic.__version__)"
-python3 -m compileall -q /usr/lib/dmos-ia/dmos_ia.py
+backend = app.Backend()
+assert not backend.hasKey, 'there is an API key in the image'
+engine = app.QQmlApplicationEngine()
+engine.rootContext().setContextProperty('backend', backend)
+engine.rootContext().setContextProperty('firstQuestion', '')
+engine.load(app.QUrl.fromLocalFile(app.QML))
+assert engine.rootObjects(), 'the window (Main.qml) does not load'
+print('DMOS IA loads;', local.name, 'for the computer,', len(app.MODELS), 'NVIDIA models offered;',
+      (version.stderr + version.stdout).strip().splitlines()[0])
+sys.stdout.flush()
+os._exit(0)  # the check is done: no need to take the window down piece by piece
+"

@@ -741,8 +741,8 @@ Window {
                                        "The news you chose shows in the panel on the right of the desktop.")
                                : win.t("Pode escolher fontes de notícias quando quiser, no painel à direita do ambiente de trabalho.",
                                        "You can pick news sources whenever you like, in the panel on the right of the desktop."))
-                              + " " + win.t("Para pesquisar com inteligência artificial, abra a DMOS IA na dock.",
-                                            "To research with artificial intelligence, open DMOS AI in the dock.")
+                              + " " + win.t("Para fazer perguntas a uma inteligência artificial, abra a DMOS IA na dock.",
+                                            "To ask an artificial intelligence your questions, open DMOS AI in the dock.")
                     }
                     Item { Layout.fillHeight: true }
                 }

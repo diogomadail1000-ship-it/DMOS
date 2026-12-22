@@ -5,6 +5,26 @@ set -e
 sed -i 's/^branding: .*/branding: dmos/' /etc/calamares/settings.conf
 rm -rf /etc/calamares/branding/debian
 
+# The model that DMOS IA runs on the computer is on the ISO next to the system, not inside it
+# (see scripts/build.sh): the installer copies it after the system. A medium without it still
+# installs, and DMOS IA then says that the model is missing.
+model=$(python3 -I -c 'import json; print(json.load(open("/usr/share/dmos-ia/model/model.json"))["file"])')
+list=/etc/calamares/modules/unpackfs.conf
+grep -q '^unpack:' "$list"
+if ! grep -q "/dmos-ia/$model\"" "$list"; then  # only once, even if this hook runs again
+    # The installer's bar moves by these weights: the system is some 7 GB, the model 3.
+    sed -i 's/^\( *\)sourcefs: "squashfs"$/&\n\1weight: 7/' "$list"
+    grep -q 'weight: 7' "$list"
+    sed -i -e '$a\' "$list"  # the list must end in a new line to be added to
+    cat >> "$list" <<EOF
+    -   source: "/run/live/medium/dmos-ia/$model"
+        sourcefs: "file"
+        destination: "/usr/share/dmos-ia/model/$model"
+        weight: 3
+        optional: true
+EOF
+fi
+
 # The session's QPA theme does not survive pkexec, so the installer asks for it directly.
 sed -i 's/^pkexec calamares$/pkexec env DISPLAY="$DISPLAY" XAUTHORITY="$XAUTHORITY" QT_QPA_PLATFORMTHEME=kde XDG_CURRENT_DESKTOP=KDE KDE_SESSION_VERSION=6 calamares/' \
     /usr/bin/calamares-install-debian

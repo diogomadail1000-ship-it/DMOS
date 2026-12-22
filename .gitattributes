@@ -1,0 +1,3 @@
+# Every text file keeps Unix line ends, also when the project is cloned on Windows: the hooks
+# and the scripts of the system do not run with any other.
+* text=auto eol=lf

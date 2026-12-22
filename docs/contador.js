@@ -23,7 +23,9 @@
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a) return;
     var destino = a.getAttribute("href");
-    if (/drive\.usercontent\.google\.com\/download|drive\.google\.com\/file/.test(destino)) contar(/1Nmlq_qE3JB/.test(destino) ? "iso-" + pagina : "iso-anterior");
+    // A ISO atual usa a ligação de descarga direta; as versões anteriores, a ligação da página do ficheiro.
+    if (/drive\.usercontent\.google\.com\/download/.test(destino)) contar("iso-" + pagina);
+    else if (/drive\.google\.com\/file/.test(destino)) contar("iso-anterior");
     else if (/\.apk$/.test(destino)) contar("apk");
   }, true);
 })();
