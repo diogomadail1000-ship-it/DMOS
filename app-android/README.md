@@ -23,7 +23,7 @@ sem as restrições de origem, abrir ligações no navegador e partilhar texto. 
 é carregada dentro da aplicação. Os pedidos à rede só são aceites em HTTPS e para o site do DMOS, o
 repositório no GitHub, as fontes de notícias do Hub e as que o utilizador acrescentar.
 
-Não usa bibliotecas nem código nativo, por isso o APK tem cerca de 80 KB e serve qualquer processador.
+Não usa bibliotecas nem código nativo, por isso o APK tem cerca de 90 KB e serve qualquer processador.
 Funciona a partir do Android 7.
 
 O conteúdo vem do resto do repositório, para não haver duas cópias: as fontes de
