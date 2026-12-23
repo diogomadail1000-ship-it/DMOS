@@ -45,11 +45,20 @@ O APK fica em `app-android/build/`. Sem mais nada, é assinado com uma chave de 
 Para publicar, assine com a chave do projeto:
 
 ```bash
-DMOS_KEYSTORE=/caminho/dmos-android.keystore DMOS_KEY_ALIAS=dmos DMOS_KEYSTORE_PASS=... ANDROID_HOME=... app-android/build.sh
+DMOS_KEYSTORE=/caminho/dmos-android.keystore DMOS_KEY_ALIAS=dmos ANDROID_HOME=... app-android/build.sh
 ```
 
+A palavra-passe da chave é pedida no terminal e não fica escrita em lado nenhum.
+
 A chave **não está no repositório** e não pode estar. Todas as versões têm de ser assinadas com a
-mesma chave, senão o Android recusa a atualização.
+mesma chave, senão o Android recusa a atualização. Foi o que aconteceu entre a 1.0 e a 1.1: a chave da
+1.0 perdeu-se, a 1.1 foi assinada com uma chave nova, e quem tinha a 1.0 teve de a desinstalar primeiro.
+Guarde uma cópia da chave e da palavra-passe fora do computador onde compila. A chave da 1.1 foi criada
+assim:
+
+```bash
+keytool -genkeypair -keystore dmos-android.keystore -storetype PKCS12 -alias dmos -keyalg RSA -keysize 4096 -validity 10950 -dname "CN=DMOS, O=DMOS, C=PT"
+```
 
 ## Estado dos testes
 
@@ -62,5 +71,12 @@ mesma chave, senão o Android recusa a atualização.
 - O código passou por uma revisão automática (arranque em Android 7 a 15, segurança da ponte, lógica e
   usabilidade); os 19 problemas confirmados foram corrigidos.
 
-**Ainda não foi experimentado num telemóvel nem num emulador.** `targetSdk` é 34: serve para instalar a
+- A versão 1.1 foi experimentada no emulador do Android SDK, com o Android 7.0 (WebView 52) e com o
+  Android 15 (WebView 124): instalação, arranque, as quatro abas, uma pergunta ao assistente, uma fonte de
+  notícias ligada (lida pela ponte nativa) e o código SHA-256 da ISO lido de dmos.cc, sem erros no registo
+  do sistema. Instalar a 1.1 por cima da 1.0 é recusado, como se espera com uma chave diferente; depois de
+  desinstalar a 1.0, instala.
+- O código compilado da 1.1 é igual ao da 1.0, tirando o número da versão.
+
+**Ainda não foi experimentado num telemóvel verdadeiro.** `targetSdk` é 34: serve para instalar a
 partir do site, mas a Google Play exige 35, o que pede tratar as margens do ecrã inteiro em `MainActivity`.

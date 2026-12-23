@@ -4,13 +4,14 @@
 #
 #   ANDROID_HOME=/caminho/para/android-sdk ./build.sh
 #
-# Assinatura: defina DMOS_KEYSTORE, DMOS_KEY_ALIAS e DMOS_KEYSTORE_PASS para assinar com a chave de
-# publicação. Sem elas, o APK é assinado com uma chave de teste criada na hora, que serve para
-# experimentar mas não para publicar: as atualizações têm de ter sempre a mesma chave.
+# Assinatura: defina DMOS_KEYSTORE e DMOS_KEY_ALIAS para assinar com a chave de publicação. A
+# palavra-passe é pedida no terminal; para a dar de outra forma, defina DMOS_KEYSTORE_PASS. Sem
+# DMOS_KEYSTORE, o APK é assinado com uma chave de teste criada na hora, que serve para experimentar
+# mas não para publicar: as atualizações têm de ter sempre a mesma chave.
 set -euo pipefail
 
-VERSION_NAME="1.0"
-VERSION_CODE=1
+VERSION_NAME="1.1"
+VERSION_CODE=2
 MIN_SDK=24
 TARGET_SDK=34
 
@@ -43,8 +44,16 @@ javac -nowarn -source 11 -target 11 -classpath "$JAR" -d "$OUT/classes" $(find "
 
 # 4. Alinhar e assinar.
 "$BT/zipalign" -p -f 4 "$OUT/dmos.unaligned.apk" "$OUT/dmos.aligned.apk"
+PASS=(--ks-pass env:KS_PASS --key-pass env:KS_PASS)
 if [ -n "${DMOS_KEYSTORE:-}" ]; then
-  KS="$DMOS_KEYSTORE"; ALIAS="${DMOS_KEY_ALIAS:?defina DMOS_KEY_ALIAS}"; export KS_PASS="${DMOS_KEYSTORE_PASS:?defina DMOS_KEYSTORE_PASS}"
+  KS="$DMOS_KEYSTORE"; ALIAS="${DMOS_KEY_ALIAS:?defina DMOS_KEY_ALIAS}"
+  [ -f "$KS" ] || { echo "ERRO: não encontro a chave em $KS" >&2; exit 1; }
+  if [ -n "${DMOS_KEYSTORE_PASS:-}" ]; then
+    export KS_PASS="$DMOS_KEYSTORE_PASS"
+  else
+    PASS=()   # sem palavra-passe dada, o apksigner pede-a no terminal e ela não fica escrita em lado nenhum
+    echo "A assinar com $KS. Escreva a palavra-passe da chave quando for pedida (não aparece no ecrã)." >&2
+  fi
 else
   echo "AVISO: sem DMOS_KEYSTORE; a assinar com uma chave de teste. Este APK não é para publicar." >&2
   KS="$OUT/teste.keystore"; ALIAS="teste"; export KS_PASS="teste-dmos"
@@ -52,7 +61,7 @@ else
     -validity 365 -dname "CN=DMOS teste" >/dev/null 2>&1
 fi
 APK="$OUT/dmos-android-$VERSION_NAME.apk"
-"$BT/apksigner" sign --ks "$KS" --ks-key-alias "$ALIAS" --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$APK" "$OUT/dmos.aligned.apk"
+"$BT/apksigner" sign --ks "$KS" --ks-key-alias "$ALIAS" ${PASS[@]+"${PASS[@]}"} --out "$APK" "$OUT/dmos.aligned.apk"
 "$BT/apksigner" verify "$APK"
 rm -f "$OUT/dmos.unaligned.apk" "$OUT/dmos.aligned.apk" "$APK.idsig"
 echo "Feito: $APK ($(du -h "$APK" | cut -f1))"

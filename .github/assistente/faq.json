@@ -367,7 +367,7 @@
         "iphone",
         "ios"
       ],
-      "resposta": "Há uma aplicação gratuita do DMOS para Android, em https://dmos.cc/app/. Mostra as novidades de cada versão, as notícias das fontes do DMOS Hub, o assistente de ajuda e os guias em vídeo.\n\nNão está na Google Play: descarrega-se o ficheiro APK nessa página e o Android pede autorização para instalar a partir do navegador. Precisa do Android 7 ou mais recente e só pede acesso à internet.\n\nA aplicação acompanha o projeto, não é o DMOS: o sistema instala-se no computador, a partir de https://dmos.cc/download/. Não há versão para iPhone."
+      "resposta": "Há uma aplicação gratuita do DMOS para Android, em https://dmos.cc/app/. Mostra as novidades de cada versão, as notícias das fontes do DMOS Hub, o assistente de ajuda e os guias em vídeo.\n\nNão está na Google Play: descarrega-se o ficheiro APK nessa página e o Android pede autorização para instalar a partir do navegador. Precisa do Android 7 ou mais recente e só pede acesso à internet.\n\nA partir da versão 1.1 a aplicação é assinada com uma chave nova. Quem tem a 1.0 instalada precisa de a desinstalar antes de instalar uma versão mais recente; ao desinstalar perdem-se as fontes acrescentadas e as notícias guardadas.\n\nA aplicação acompanha o projeto, não é o DMOS: o sistema instala-se no computador, a partir de https://dmos.cc/download/. Não há versão para iPhone."
     }
   ]
 }

@@ -511,8 +511,8 @@ NVIDIA. The ISO ships llama.cpp (MIT licence, © The ggml authors) and the Gemma
 ## Aplicação para Android
 
 Há uma [aplicação gratuita para Android](https://dmos.cc/app/) para acompanhar o DMOS no telemóvel: as
-novidades de cada versão, as notícias das fontes do DMOS Hub, o assistente de ajuda e os guias. Tem 92 KB,
-só pede acesso à internet e o código está em [`app-android/`](app-android/).
+novidades de cada versão, as notícias das fontes do DMOS Hub, o assistente de ajuda e os guias. Tem menos
+de 100 KB, só pede acesso à internet e o código está em [`app-android/`](app-android/).
 
 ## Apoiar
 
