@@ -5,3 +5,8 @@ art/preview/
 video/out/
 __pycache__/
 *.pyc
+# Signing keys never go in the repository, wherever they are created.
+*.keystore
+*.jks
+*.p12
+*.pfx
