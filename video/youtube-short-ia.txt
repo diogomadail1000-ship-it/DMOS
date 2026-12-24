@@ -1,0 +1,23 @@
+SHORT: «Uma IA que funciona sem internet»
+Vídeo: dmos-short-ia.mp4 (1080x1920, 27 s), gerado por: node video/render.js video/out short-ia.html dmos-short-ia
+
+TÍTULO
+Uma IA que funciona SEM internet, no seu computador 🤖🔌 #Shorts
+
+DESCRIÇÃO
+O DMOS 1.3, um Linux português, traz uma IA que corre no próprio computador: sem internet, sem conta e sem pagar. Enquanto corre no computador, nada do que escreve sai dele. Com franqueza: é um modelo pequeno (Gemma 4 E2B, da Google). Engana-se, sobretudo em contas, e não pesquisa na web. Pede 4 GB de memória.
+
+Vídeo completo: https://youtu.be/p85i9oCbC_w
+Descarregar o DMOS (grátis): https://dmos.cc/download/
+Site: https://dmos.cc/
+
+#DMOS #Linux #IA #InteligenciaArtificial #privacidade #Shorts
+
+VÍDEO RELACIONADO
+DMOS 1.3 «Maré» já chegou: um Linux português com IA que funciona sem internet
+
+COMENTÁRIO FIXADO
+O que perguntaria a uma IA que funciona sem internet? 👇
+
+ETIQUETAS
+DMOS, Linux, Shorts, IA sem internet, IA local, inteligência artificial, Gemma, privacidade, IA grátis, Linux português
