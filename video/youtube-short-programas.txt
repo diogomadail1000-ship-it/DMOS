@@ -1,0 +1,23 @@
+SHORT: «Os programas do Windows no Linux?»
+Vídeo: dmos-short-programas.mp4 (1080x1920, 26 s), gerado por: node video/render.js video/out short-programas.html dmos-short-programas
+
+TÍTULO
+Que programas do Windows funcionam no Linux? ✅❌ #Shorts
+
+DESCRIÇÃO
+Vai mudar do Windows para Linux? Chrome, Firefox, Spotify, Discord, Telegram, VS Code, OBS Studio e VLC funcionam. O Word e o Excel têm alternativa no LibreOffice, e o Photoshop no GIMP, que não é igual. O Microsoft Office instalado, os programas da Adobe e alguns jogos com anti-cheat não funcionam. No DMOS, um Linux português, os mais pedidos instalam-se num clique.
+
+Vídeo completo: https://youtu.be/mBz9nvQ8iWE
+Descarregar o DMOS (grátis): https://dmos.cc/download/
+Site: https://dmos.cc/
+
+#DMOS #Linux #Windows #programas #LibreOffice #Shorts
+
+VÍDEO RELACIONADO
+Programas essenciais para instalar depois do DMOS (Flathub, Discover e terminal)
+
+COMENTÁRIO FIXADO
+Que programa do Windows não pode mesmo deixar? Diga qual e respondo se funciona no Linux 👇
+
+ETIQUETAS
+DMOS, Linux, Shorts, programas Windows no Linux, mudar para Linux, LibreOffice, GIMP, Spotify Linux, alternativa ao Windows, Linux português
