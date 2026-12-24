@@ -19,6 +19,8 @@ Os vídeos do canal, em 1920x1080 a 30 fps (o Short em 1080x1920), feitos a part
 - **Instalar no Hyper-V** (cerca de 2 min 10 s): `hyperv.html`, texto em `youtube-hyperv.txt`. Gémeo do tutorial do
   VMware, com as janelas do Windows em português; a configuração é a usada no teste da 1.1 (geração 2, Arranque
   Seguro desligado, memória dinâmica desligada).
+- **Lançamento da 1.3** (cerca de 1 min 28 s): `lancamento-1-3.html`, texto em `youtube-lancamento-1-3.txt` e legendas
+  em inglês em `dmos-lancamento-1-3.en.srt`.
 - **Tour da 1.1** (cerca de 2 min 19 s): `tour.html`, texto em `youtube-tour.txt` e legendas em inglês em
   `dmos-tour.en.srt`. Responde a «é só mais um Debian com KDE?» com capturas reais, e diz o que ainda falta.
 - **«O seu PC não corre o Windows 11?»** (cerca de 1 min 50 s): `windows10.html`, texto em `youtube-windows10.txt` e
