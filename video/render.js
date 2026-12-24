@@ -45,13 +45,29 @@ const name = process.argv[4] || "dmos-mare";
     video,
   ], { stdio: ["pipe", "inherit", "inherit"] });
 
+  // Vários navegadores desenham fotogramas ao mesmo tempo. Cada fotograma só depende do instante, e
+  // são entregues ao ffmpeg pela ordem certa.
   const frames = Math.round(total * FPS);
-  for (let i = 0; i < frames; i++) {
-    await page.evaluate((t) => window.seek(t), i / FPS);
-    const buf = await page.screenshot({ type: "jpeg", quality: 95 });
-    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
-    if (i % 150 === 0) console.log(`fotograma ${i}/${frames}`);
+  const workers = Math.max(1, Math.min(4, require("os").cpus().length - 1));
+  const others = await Promise.all(Array.from({ length: workers - 1 }, async () => {
+    const b = await chromium.launch();
+    const p = await b.newPage({ viewport: { width: size[0], height: size[1] } });
+    p.on("pageerror", (e) => console.error("Erro na página:", e.message));
+    await p.goto("file://" + path.join(here, pageFile));
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(500);
+    return p;
+  }));
+  const pages = [page, ...others];
+  for (let i = 0; i < frames; i += workers) {
+    const bufs = await Promise.all(pages.slice(0, frames - i).map(async (p, k) => {
+      await p.evaluate((t) => window.seek(t), (i + k) / FPS);
+      return p.screenshot({ type: "jpeg", quality: 95 });
+    }));
+    for (const buf of bufs) if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once("drain", r));
+    if (i % (150 * workers) === 0) console.log(`fotograma ${i}/${frames}`);
   }
+  await Promise.all(others.map((p) => p.context().browser().close()));
   ff.stdin.end();
   await new Promise((r) => ff.on("close", r));
 

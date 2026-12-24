@@ -1,0 +1,64 @@
+TÍTULO
+DMOS 1.3 «Maré» já chegou: um Linux português com IA que funciona sem internet
+
+TÍTULO EM INGLÊS (Studio › Legendas › Adicionar idioma › Inglês › Título e descrição)
+DMOS 1.3 is out: a Portuguese Linux with an AI assistant that works offline
+
+DESCRIÇÃO
+⬇️ Descarregar o DMOS 1.3 (grátis): https://dmos.cc/download/
+
+A versão 1.3 do DMOS já está disponível! 🌊 A DMOS IA passa a correr no próprio computador: sem conta, sem chave e sem internet.
+
+✨ Novidades
+• A DMOS IA traz um modelo na ISO, o Gemma 4 E2B, da Google, de licença livre (Apache 2.0). Enquanto corre no computador, nada do que escreve sai dele.
+• Deixa de ser paga: já não usa a chave da Anthropic.
+• Opcional: ligar os modelos da NVIDIA, com uma chave gratuita sua. Nesse caso, as perguntas seguem para a NVIDIA, nos EUA, que as regista e pode usá-las. Só para maiores de idade.
+
+🤏 Com franqueza: é um modelo pequeno. Engana-se mais do que os grandes, sobretudo em contas, e já não pesquisa na web. Pede 4 GB de memória.
+
+🔒 Segurança: na 1.2, uma resposta da DMOS IA podia ir buscar uma imagem à internet sem ninguém clicar, e levar partes da conversa. Quem tem a 1.2 só recebe a correção instalando a 1.3. Guarde antes os seus ficheiros: «Apagar disco» apaga tudo.
+
+💾 A ISO passa de 2,9 GB para 5,7 GB: use uma pen de 8 GB ou mais. Instalado, ocupa cerca de 10 GB.
+
+🧪 Testada no VMware Workstation, com o modelo verdadeiro e sem rede, incluindo uma instalação completa. Falta testar em computadores reais, com uma pen a sério, com o Secure Boot e com uma chave verdadeira da NVIDIA. Se a experimentar, conte-nos como correu.
+
+💽 Criar a pen USB no Windows: https://youtu.be/qKKG3rUPYmA
+🛠️ Tutorial de instalação: https://youtu.be/glLq_Hi9V1A
+📝 Notas da versão: https://github.com/diogomadail1000-ship-it/DMOS/blob/main/CHANGELOG.md
+🌊 Site: https://dmos.cc/
+💬 Dúvidas e sugestões: https://github.com/diogomadail1000-ship-it/DMOS/discussions
+
+Capítulos
+0:00 Novidades da 1.3
+0:13 DMOS IA, sem internet
+0:31 Com franqueza: os limites, e a opção da NVIDIA
+0:51 Segurança: quem tem a 1.2 deve mudar
+1:01 Antes de descarregar
+1:11 O que foi testado, e o que falta
+
+English subtitles available (CC). Música original gerada para este vídeo.
+O DMOS não é um projeto oficial do Debian, do KDE, da Google nem da NVIDIA.
+
+DESCRIÇÃO EM INGLÊS
+DMOS 1.3 is out. DMOS AI now runs on your own computer, with no account, no key and no internet, using Gemma 4 E2B (Apache 2.0), which ships with the ISO. It is a small model: it makes more mistakes than large ones and does not search the web. Optionally, connect NVIDIA's hosted models with your own free key. 1.3 also fixes a security flaw in 1.2, so 1.2 users should move. The ISO is now 5.7 GB. No voice-over; English subtitles available.
+Download: https://dmos.cc/download/ · Website: https://dmos.cc/
+
+LEGENDAS EM INGLÊS
+Ficheiro dmos-lancamento-1-3.en.srt (Studio › Legendas › Inglês › Carregar ficheiro › Com temporização).
+
+COMENTÁRIO FIXADO
+⬇️ Descarregar o DMOS 1.3: https://dmos.cc/download/
+⚠️ Tem a 1.2? Mude para a 1.3: corrige uma falha de segurança da DMOS IA.
+O que perguntaria a uma IA que funciona sem internet? 👇
+
+ETIQUETAS
+DMOS, DMOS 1.3, Linux, nova versão, IA sem internet, IA local, Gemma, Debian 13, KDE Plasma 6, Linux português
+
+CATEGORIA
+Ciência e tecnologia
+
+PLAYLIST
+Comece aqui
+
+MINIATURA
+dmos-lancamento-1-3-miniatura.png (1280x720), gerada por video/render.js
