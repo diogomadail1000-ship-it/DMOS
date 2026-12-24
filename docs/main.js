@@ -48,13 +48,28 @@
     if (e.key === "ArrowRight") show(current + 1);
   });
 
-  // Vídeo: os capítulos põem o leitor do YouTube a tocar a partir desse ponto.
+  // Vídeo: o leitor do YouTube só é carregado quando a pessoa carrega na imagem ou num capítulo.
+  // Até lá, a página não faz nenhum pedido à Google. Sem JavaScript, a imagem abre o YouTube.
   document.querySelectorAll(".video").forEach(function (box) {
-    var frame = box.querySelector("iframe");
+    var play = box.querySelector(".video-play");
+    var titulo = play.dataset.titulo;
+    function tocar(segundo) {
+      var frame = box.querySelector("iframe") || document.createElement("iframe");
+      frame.title = titulo;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      frame.src = "https://www.youtube-nocookie.com/embed/" + box.dataset.id + "?rel=0&autoplay=1&start=" + segundo;
+      if (!frame.parentNode) { box.replaceChildren(frame); frame.focus(); }
+    }
+    play.addEventListener("click", function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      tocar(0);
+    });
     box.closest(".video-layout").querySelectorAll(".chapters button").forEach(function (b) {
       b.addEventListener("click", function () {
-        frame.src = "https://www.youtube.com/embed/" + box.dataset.id +
-          "?rel=0&autoplay=1&start=" + parseInt(b.dataset.start, 10);
+        tocar(parseInt(b.dataset.start, 10));
         if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     });
