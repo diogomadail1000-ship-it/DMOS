@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Estatísticas de descarga · DMOS</title>
+  <title>Estatísticas do site · DMOS</title>
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
   <script>try { var t = localStorage.getItem("dmos-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
   <link rel="stylesheet" href="../style.css">
@@ -22,8 +22,8 @@
 <body>
   <main class="est">
     <a class="est-top" href="../"><img src="../assets/logo.svg" alt="" width="28" height="28"> DMOS</a>
-    <h1>Estatísticas de descarga</h1>
-    <p>Contagem anónima desde 27 de novembro de 2026. Cada número é o total de cliques num botão de descarga; não distingue pessoas nem confirma que a transferência chegou ao fim. Quem tem «Não rastrear» ligado no navegador não é contado.</p>
+    <h1>Estatísticas do site</h1>
+    <p>Contagem anónima desde 27 de novembro de 2026; a da página inicial começou a 24 de dezembro de 2026. Cada número é o total de aberturas de uma página ou de cliques num botão de descarga; não distingue pessoas nem confirma que a transferência chegou ao fim. Quem tem «Não rastrear» ligado no navegador não é contado.</p>
     <table>
       <thead><tr><th>O que foi contado</th><th>Total</th></tr></thead>
       <tbody id="linhas"></tbody>
@@ -33,6 +33,7 @@
   <script>
     (function () {
       var LINHAS = [
+        ["pagina-inicio", "Visitas à página inicial", "Quem abriu dmos.cc"],
         ["iso-inicio", "ISO do DMOS, a partir da página inicial", "Os botões «Descarregar o DMOS»"],
         ["iso-download", "ISO do DMOS, a partir da página de descarga", "dmos.cc/download, o endereço usado nos vídeos"],
         ["iso-anterior", "Versões anteriores da ISO", "DMOS 1.2, 1.1 e 1.0"],
