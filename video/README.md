@@ -27,6 +27,8 @@ Os vídeos do canal, em 1920x1080 a 30 fps (o Short em 1080x1920), feitos a part
   legendas em inglês em `dmos-windows10.en.srt`. Para quem tem o Windows 10 sem suporte: o problema, a alternativa,
   os programas, o que não funciona e como experimentar sem risco.
   O Short que o resume (25 s) é `short-windows11.html`, com o texto em `youtube-short-windows11.txt`.
+- **Short «Vem do Windows? Onde está cada coisa no Linux»** (27 s): `short-onde-esta.html`, texto em
+  `youtube-short-onde-esta.txt`.
 - **Short «Uma IA que funciona sem internet»** (27 s): `short-ia.html`, texto em `youtube-short-ia.txt`.
   A DMOS IA da 1.3 e os limites dela.
 - **Short «Os programas do Windows no Linux?»** (26 s): `short-programas.html`, texto em `youtube-short-programas.txt`.

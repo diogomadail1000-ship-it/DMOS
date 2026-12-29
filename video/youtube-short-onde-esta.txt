@@ -1,0 +1,23 @@
+SHORT: «Vem do Windows? Onde está cada coisa no Linux»
+Vídeo: dmos-short-onde-esta.mp4 (1080x1920, 27 s), gerado por: node video/render.js video/out short-onde-esta.html dmos-short-onde-esta
+
+TÍTULO
+Vem do Windows? Onde está cada coisa no Linux 🪟➡️🐧 #Shorts
+
+DESCRIÇÃO
+Mudar do Windows para Linux é mais fácil do que parece. O menu abre com a tecla Windows, o Explorador chama-se Dolphin, a loja chama-se Discover, e Alt + Tab, Windows + L e Windows + ← funcionam na mesma. A maior diferença: em vez de procurar instaladores .exe, os programas instalam-se a partir do Discover. Mostrado no DMOS, um Linux português com KDE Plasma.
+
+Vídeo completo: https://youtu.be/njocnzT8bzA
+Descarregar o DMOS (grátis): https://dmos.cc/download/
+Site: https://dmos.cc/
+
+#DMOS #Linux #Windows #KDE #mudarparalinux #Shorts
+
+VÍDEO RELACIONADO
+O seu PC não corre o Windows 11? Dê-lhe vida nova com Linux (grátis e sem risco)
+
+COMENTÁRIO FIXADO
+Do que sentiria mais falta se deixasse o Windows? Diga e respondo se existe no Linux 👇
+
+ETIQUETAS
+DMOS, Linux, Shorts, mudar do Windows para Linux, KDE Plasma, Dolphin, Discover, atalhos Linux, Linux para iniciantes, Linux português
